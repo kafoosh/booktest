@@ -12,7 +12,7 @@ window.BOOKS = [
   { id: 'gatsby', title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', year: 1925, genre: 'Classics', pages: 323, open: true,
     bg: '#14213d', fg: '#f3ead2', blurb: 'One summer on Long Island: enormous parties, an old love, and a green light at the end of a dock.',
     art: '<circle cx="136" cy="168" r="58" fill="#5fd08a" opacity=".12"/><circle cx="136" cy="168" r="36" fill="#5fd08a" opacity=".22"/><circle cx="136" cy="168" r="13" fill="#7be3a3"/><path d="M0 232h136v8H0zM120 240h8v60h-8zM70 240h8v60h-8zM20 240h8v60h-8z" fill="#f3ead2"/>' },
-  { id: 'cities', title: 'A Tale of Two Cities', author: 'Charles Dickens', year: 1859, genre: 'Classics', pages: 448,
+  { id: 'cities', title: 'A Tale of Two Cities', author: 'Charles Dickens', year: 1859, genre: 'Classics', pages: 887, open: true,
     bg: '#b83a2c', fg: '#fdeedd', blurb: 'London and Paris in the shadow of the guillotine. The best of times, the worst of times, and one extraordinary sacrifice.',
     art: '<path d="M0 206h22v-26h18v26h14v-48l14-18 14 18v48h20v-34h22v34h16v-58h20v58h40v2H0z" fill="#fdeedd"/><path d="M0 212h200v2h-30v40h-18v-40h-16v24h-24v-24H96v52l-12 16-12-16v-52H54v30H34v-30H0z" fill="#7d1f16"/>' },
   { id: 'pride', title: 'Pride and Prejudice', author: 'Jane Austen', year: 1813, genre: 'Romance', pages: 802, open: true,
