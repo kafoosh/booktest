@@ -6,7 +6,7 @@ window.BOOKS = [
   { id: 'treasure', title: 'Treasure Island', author: 'Robert Louis Stevenson', year: 1883, genre: 'Adventure', pages: 292,
     bg: '#ecdcbd', fg: '#20384a', blurb: 'An old sea chest, a map marked with a cross, and a one-legged cook who is not what he seems. The book that invented the pirate story.',
     art: '<path d="M26 276c30-44 12-70 52-84s34-52 76-56" fill="none" stroke="#20384a" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 15"/><path d="m142 116 30 30m0-30-30 30" stroke="#c9432b" stroke-width="11" stroke-linecap="round"/><path d="M0 252q25-14 50 0t50 0 50 0 50 0v48H0z" fill="#20384a" opacity=".12"/>' },
-  { id: 'oz', title: 'The Wonderful Wizard of Oz', author: 'L. Frank Baum', year: 1900, genre: 'Fantasy', pages: 198,
+  { id: 'oz', title: 'The Wonderful Wizard of Oz', author: 'L. Frank Baum', year: 1900, genre: 'Fantasy', pages: 257, open: true,
     bg: '#0c6a4d', fg: '#f8dc55', blurb: 'A cyclone, a pair of silver shoes and a road of yellow brick lead Dorothy to a city where nothing is quite as green as it looks.',
     art: '<g fill="#3fb98a"><path d="M40 300V196l12-26 12 26v104zM70 300V160l14-34 14 34v140zM104 300V134l14-40 14 40v166zM138 300V178l12-28 12 28v122z"/></g><path d="M92 300 96 232h10l12 68z" fill="#f8dc55"/><circle cx="160" cy="112" r="6" fill="#f8dc55"/>' },
   { id: 'gatsby', title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', year: 1925, genre: 'Classics', pages: 208,

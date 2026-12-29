@@ -17,8 +17,8 @@
     const p = book.pages[n - 1];
     if (!p) return null;
     if (p.kind === 'title') {
-      return `<div class="tp"><div class="t1">Alice’s<small>Adventures in</small>Wonderland</div><div class="rule"></div>
-        <div class="by">by</div><div class="au">${esc(book.author)}</div><div class="il">With illustrations by ${esc(book.illustrator)}</div><div class="yr">MDCCCLXV</div></div>`;
+      return `<div class="tp"><div class="t1">${book.titleHTML}</div><div class="rule"></div>
+        <div class="by">by</div><div class="au">${esc(book.author)}</div>${book.illustrator ? `<div class="il">With illustrations by ${esc(book.illustrator)}</div>` : ''}<div class="yr">${book.year}</div></div>`;
     }
     if (p.kind === 'contents') {
       return `<div class="cp"><h2>Contents</h2>${book.toc.map(c => `<div class="row" data-go="${c.page}"><span class="num">${c.num}</span><span>${esc(c.title)}</span><span class="dots"></span><span class="pg">${c.page}</span></div>`).join('')}</div>`;
