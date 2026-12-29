@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#fbfaf6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Books</title>
+<link rel="preload" href="fonts/literata-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/reader.css">
+</head>
+<body>
+<header id="bar" class="chrome">
+  <a class="ib" id="back" href="index.html" aria-label="Back to library">
+    <svg viewBox="0 0 24 24"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div id="ttl"></div>
+  <div class="tools">
+    <button class="ib" id="btn-toc" aria-label="Contents">
+      <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="ib" id="btn-layout" aria-label="Switch between one and two pages">
+      <svg viewBox="0 0 24 24" class="ic-one"><rect x="7" y="4" width="10" height="16" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <svg viewBox="0 0 24 24" class="ic-two"><rect x="3" y="5" width="8.2" height="14" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12.8" y="5" width="8.2" height="14" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="stage">
+  <div id="spread">
+    <div class="page" id="pl"></div>
+    <div class="page" id="pr"></div>
+  </div>
+</main>
+
+<footer id="foot" class="chrome">
+  <input id="scrub" type="range" min="1" max="1" value="1" step="1" aria-label="Page">
+  <div id="pos"></div>
+</footer>
+
+<div id="sheet" hidden>
+  <div class="sheet-bg"></div>
+  <div class="sheet-card">
+    <div class="sheet-head"><span>Contents</span><button id="sheet-x" aria-label="Close">Done</button></div>
+    <ol id="toc"></ol>
+  </div>
+</div>
+<script src="js/reader.js"></script>
+</body>
+</html>
