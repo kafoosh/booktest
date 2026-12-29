@@ -26,7 +26,7 @@
         <div class="by">by</div><div class="au">${esc(book.author)}</div>${book.illustrator ? `<div class="il">With illustrations by ${esc(book.illustrator)}</div>` : ''}<div class="yr">${book.year}</div></div>`;
     }
     if (p.kind === 'contents') {
-      return `${(lastPart = '')}<div class="cp${book.toc.length > 17 ? ' many' : ''}"><h2>Contents</h2>${book.toc.map(c => `${c.num.includes(' · ') && partOf(c) ? `<div class="part">${esc(partOf(c))}</div>` : ''}<div class="row" data-go="${c.page}"><span class="num">${tocNum(c)}</span><span>${esc(tocTitle(c))}</span><span class="dots"></span><span class="pg">${c.page}</span></div>`).join('')}</div>`;
+      return `${(lastPart = '')}<div class="cp${book.toc.length > 17 ? ' many' : book.toc.length > 14 ? ' mid' : ''}"><h2>Contents</h2>${book.toc.map(c => `${(q => q ? `<div class="part">${esc(q)}</div>` : '')(c.num.includes(' · ') && partOf(c))}<div class="row" data-go="${c.page}"><span class="num">${tocNum(c)}</span><span>${esc(tocTitle(c))}</span><span class="dots"></span><span class="pg">${c.page}</span></div>`).join('')}</div>`;
     }
     let h = '';
     const pic = p.pic ? `<div class="pic ${p.pic.pos}"><img src="${base}${p.pic.src}" alt="" draggable="false"></div>` : '';
@@ -149,14 +149,14 @@
     const E = gloss.entries, F = gloss.forms || {};
     if (E[w]) return w;
     if (F[w]) return F[w];
-    const tries = [[/’s$/, ''], [/s$/, ''], [/es$/, ''], [/ies$/, 'y'], [/ed$/, ''], [/d$/, ''], [/ied$/, 'y'], [/ing$/, ''], [/ing$/, 'e'], [/(.)\1ing$/, '$1'], [/(.)\1ed$/, '$1'],
+    const tries = [[/’(s|ll|d|ve)$/, ''], [/s$/, ''], [/es$/, ''], [/ies$/, 'y'], [/ed$/, ''], [/d$/, ''], [/ied$/, 'y'], [/ing$/, ''], [/ing$/, 'e'], [/(.)\1ing$/, '$1'], [/(.)\1ed$/, '$1'],
       [/ily$/, 'y'], [/ly$/, ''], [/ly$/, 'le'], [/er$/, ''], [/r$/, ''], [/est$/, ''], [/st$/, '']];
     for (const [re, to] of tries) { if (!re.test(w)) continue; const c = w.replace(re, to); if (E[c]) return c; if (F[c]) return F[c]; }
     if (w.includes('-')) for (const q of w.split('-').reverse()) if (q.length > 2) { const h = headOf(q); if (h) return h; }
     return null;
   }
   function wordAt(span, x, y) {
-    const clean = t => t.replace(/’s$/, '').replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '').toLowerCase();
+    const clean = t => t.replace(/([A-Za-z]{2}in)’(?=[^A-Za-z]*$)/, '$1g').replace(/’s$/, '').replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '').toLowerCase();
     const parts = span.textContent.split('—');
     if (parts.length < 2) return clean(parts[0]);
     let off = 0;

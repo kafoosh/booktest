@@ -18,7 +18,7 @@ window.BOOKS = [
   { id: 'pride', title: 'Pride and Prejudice', author: 'Jane Austen', year: 1813, genre: 'Romance', pages: 432,
     bg: '#f2c6c1', fg: '#5b2a3d', blurb: 'Five sisters, one entailed estate, and the most satisfying change of heart in English fiction.',
     art: '<circle cx="80" cy="200" r="50" fill="none" stroke="#5b2a3d" stroke-width="7"/><circle cx="124" cy="200" r="50" fill="none" stroke="#fff7f0" stroke-width="7"/>' },
-  { id: 'pan', title: 'Peter Pan', author: 'J. M. Barrie', year: 1911, genre: 'Fantasy', pages: 240,
+  { id: 'pan', title: 'Peter Pan', author: 'J. M. Barrie', year: 1911, genre: 'Fantasy', pages: 311, open: true,
     bg: '#1c2a57', fg: '#fdf6d8', blurb: 'Second to the right and straight on till morning: the boy who would not grow up, and the children who followed him out of the nursery window.',
     art: '<path d="M70 232a52 52 0 1 1 46-88 44 44 0 1 0-46 88z" fill="#fdf6d8"/><path d="m150 108 5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#ffd45e"/><circle cx="168" cy="186" r="3" fill="#fdf6d8"/><circle cx="130" cy="244" r="2.4" fill="#fdf6d8"/><circle cx="40" cy="128" r="2.4" fill="#fdf6d8"/>' },
   { id: 'jungle', title: 'The Jungle Book', author: 'Rudyard Kipling', year: 1894, genre: 'Adventure', pages: 276,
