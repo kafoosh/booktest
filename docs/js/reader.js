@@ -13,6 +13,11 @@
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const word = w => esc(w).replace(/\u0001/g, '<i>').replace(/\u0002/g, '</i>');
 
+  const chLabel = n => /^[IVXLC\d]+$/.test(n) ? 'Chapter ' + n : n;
+  const tocNum = c => /^[IVXLC\d]+$/.test(c.num.split(' ').pop()) ? c.num.split(' ').pop() : '';
+  let lastPart = ''; const partOf = c => { const p = c.num.split(' · ')[0]; if (p === lastPart) return ''; return lastPart = p; };
+  const tocTitle = c => c.title || chLabel(c.num);
+
   function pageHTML(n) {
     const p = book.pages[n - 1];
     if (!p) return null;
@@ -21,14 +26,14 @@
         <div class="by">by</div><div class="au">${esc(book.author)}</div>${book.illustrator ? `<div class="il">With illustrations by ${esc(book.illustrator)}</div>` : ''}<div class="yr">${book.year}</div></div>`;
     }
     if (p.kind === 'contents') {
-      return `<div class="cp"><h2>Contents</h2>${book.toc.map(c => `<div class="row" data-go="${c.page}"><span class="num">${c.num}</span><span>${esc(c.title)}</span><span class="dots"></span><span class="pg">${c.page}</span></div>`).join('')}</div>`;
+      return `${(lastPart = '')}<div class="cp${book.toc.length > 17 ? ' many' : ''}"><h2>Contents</h2>${book.toc.map(c => `${c.num.includes(' · ') && partOf(c) ? `<div class="part">${esc(partOf(c))}</div>` : ''}<div class="row" data-go="${c.page}"><span class="num">${tocNum(c)}</span><span>${esc(tocTitle(c))}</span><span class="dots"></span><span class="pg">${c.page}</span></div>`).join('')}</div>`;
     }
     let h = '';
     const pic = p.pic ? `<div class="pic ${p.pic.pos}"><img src="${base}${p.pic.src}" alt="" draggable="false"></div>` : '';
     if (p.pic && p.pic.pos === 'top') h += pic;
     for (const it of (two && p.items2) || p.items) {
       if (typeof it === 'number') { h += `<div style="height:calc(${it}*var(--lh)*var(--u))"></div>`; continue; }
-      if (it.h) { h += `<div class="ch"><b>Chapter ${it.h[0]}</b><em>${esc(it.h[1])}</em></div>`; continue; }
+      if (it.h) { h += `<div class="ch">${chLabel(it.h[0]) ? `<b>${esc(chLabel(it.h[0]))}</b>` : ''}${it.h[1] ? `<em${it.h[1].length > 36 ? ' class="long"' : ''}>${esc(it.h[1])}</em>` : ''}</div>`; continue; }
       if (it.o) { h += '<div class="orn">* * * * *</div>'; continue; }
       const cls = 'ln' + (it.j ? ' j' : '') + (it.v ? ' v' : '') + (it.c ? ' c' : '');
       const ind = it.i ? ` style="padding-left:calc(${it.v ? it.i : 18}*var(--u))"` : '';
@@ -96,7 +101,7 @@
   }
 
   function initTOC() {
-    $('#toc').innerHTML = book.toc.map(c => `<li data-go="${c.page}"><span>${c.num}</span><span>${esc(c.title)}</span><span>${c.page}</span></li>`).join('');
+    $('#toc').innerHTML = book.toc.map(c => `<li data-go="${c.page}"><span>${tocNum(c)}</span><span>${esc(tocTitle(c))}</span><span>${c.page}</span></li>`).join('');
   }
   const sheet = $('#sheet');
   const openSheet = () => {
@@ -147,6 +152,7 @@
     const tries = [[/’s$/, ''], [/s$/, ''], [/es$/, ''], [/ies$/, 'y'], [/ed$/, ''], [/d$/, ''], [/ied$/, 'y'], [/ing$/, ''], [/ing$/, 'e'], [/(.)\1ing$/, '$1'], [/(.)\1ed$/, '$1'],
       [/ily$/, 'y'], [/ly$/, ''], [/ly$/, 'le'], [/er$/, ''], [/r$/, ''], [/est$/, ''], [/st$/, '']];
     for (const [re, to] of tries) { if (!re.test(w)) continue; const c = w.replace(re, to); if (E[c]) return c; if (F[c]) return F[c]; }
+    if (w.includes('-')) for (const q of w.split('-').reverse()) if (q.length > 2) { const h = headOf(q); if (h) return h; }
     return null;
   }
   function wordAt(span, x, y) {
