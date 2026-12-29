@@ -63,7 +63,7 @@
     store.set(`pos.${id}`, cur);
     const left = cur - (cur % 2);
     const shown = two ? [left, left + 1].filter(n => n >= 1 && n <= total) : [cur];
-    store.set(`last.${id}`, JSON.stringify({ t: Date.now(), two, pages: shown.map(n => ({ n, k: book.pages[n - 1].k || '' })) }));
+    store.set('last', JSON.stringify({ id, title: book.title, t: Date.now(), two, pages: shown.map(n => ({ n, k: book.pages[n - 1].k || '' })) }));
   }
 
   function go(n) {

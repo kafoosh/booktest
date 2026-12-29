@@ -27,21 +27,22 @@
   const lib = ['alice', 'treasure', 'oz', 'pan', 'holmes', 'moby'];
   $('#lib-grid').innerHTML = lib.map(id => `<div class="gcell" data-id="${id}">${cover(B[id])}<div class="g-t"><b>${B[id].open ? 'Downloaded' : 'In Cloud'}</b><span>···</span></div></div>`).join('');
 
-  // bookmark line: the page last open in the reader, with that page's long words
+  // footer note: the book and page last open in the reader, with that page's long words
   const mark = $('#mark');
   function showMark() {
     let last = null;
-    try { last = JSON.parse(localStorage.getItem('last.alice') || 'null'); } catch (e) {}
+    try { last = JSON.parse(localStorage.getItem('last') || 'null'); } catch (e) {}
     if (!last || !last.pages || !last.pages.length) { mark.hidden = true; return; }
     mark.innerHTML = last.pages.map(pg => {
-      const steps = (pg.k || '').split(',').filter(Boolean).map(x => { const [l, w] = x.split(':'); return (l ? `<b>${esc(l)}</b> ` : '') + esc(w); });
-      return `<div><i>${pg.n}</i>${steps.join(' · ')}</div>`;
+      const steps = (pg.k || '').split(',').filter(Boolean).map(x => { const [l, w] = x.split(':'); return `<span>${l ? `<b>${esc(l)}</b> ` : ''}${esc(w)}</span>`; });
+      return `<div><i>p. ${pg.n}</i>${steps.join(' · ')}</div>`;
     }).join('');
+    mark.innerHTML = `<div class="bk">${esc(last.title || (B[last.id] && B[last.id].title) || '')}</div>` + mark.innerHTML;
     mark.hidden = false;
   }
   showMark();
   window.addEventListener('pageshow', showMark);
-  mark.addEventListener('click', () => { try { localStorage.removeItem('last.alice'); } catch (e) {} mark.hidden = true; });
+  mark.addEventListener('click', () => { try { localStorage.removeItem('last'); } catch (e) {} mark.hidden = true; });
 
   // search
   const results = $('#results'), q = $('#q');

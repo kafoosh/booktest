@@ -111,9 +111,10 @@ h1{margin:0;font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font
   .top{padding-top:34px}
 }
 
-/* bookmark line */
-#mark{padding:0 20px;margin:0 0 4px;font-size:10px;line-height:1.5;color:#c4c4c9;letter-spacing:.02em}
+/* footer note */
+#mark{margin:34px 20px 0;padding:14px 0 6px;border-top:.5px solid var(--line);font-size:10.5px;line-height:1.6;color:#b9b9be;letter-spacing:.02em;text-align:center}
 #mark[hidden]{display:none}
-#mark div{overflow-wrap:anywhere}
+#mark span{white-space:nowrap}
+#mark .bk{font-weight:600;margin-bottom:1px}
 #mark i{font-style:normal;margin-right:7px;font-variant-numeric:tabular-nums}
 #mark b{font-weight:600;text-transform:uppercase}
