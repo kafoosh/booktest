@@ -88,4 +88,4 @@ footer p{margin:0}
   .go{display:block;text-align:center}
   .names li{grid-template-columns:1fr auto;gap:2px 12px}.names b{grid-column:1/-1}
 }
-@media(max-width:350px){header nav{gap:11px;font-size:14px}.logo{font-size:20px}}
+@media(max-width:350px){header.w{padding-left:14px;padding-right:14px}header nav{gap:9px;font-size:13.5px}.logo{font-size:19px}}
