@@ -12,7 +12,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* chrome */
 .chrome{position:fixed;left:0;right:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);
   -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);transition:opacity .22s,transform .22s}
-#bar{top:0;height:calc(48px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 6px 0;display:flex;align-items:center;gap:4px}
+#bar{top:0;height:calc(48px + env(safe-area-inset-top));padding:env(safe-area-inset-top) calc(6px + var(--sr,0px)) 0 calc(6px + var(--sl,0px));display:flex;align-items:center;gap:4px}
 #ttl{flex:1;text-align:center;font-size:14px;font-weight:600;color:#55514a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tools{display:flex}
 .ib{width:42px;height:42px;display:grid;place-items:center;color:var(--ui);border-radius:50%}
@@ -114,3 +114,5 @@ body:not(.two) #pl{display:none}
 .look-d{font-size:17px;line-height:1.45;color:#1c1c1e}
 .look-d i{color:#8e8e93;margin-right:2px}
 .look-d .none{color:#8e8e93}
+
+.sideclock .sheet-card{max-height:calc(100% - 170px)}

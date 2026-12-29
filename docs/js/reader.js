@@ -89,8 +89,19 @@
   function fit() {
     const g = book.geom;
     const vw = window.innerWidth, vh = window.innerHeight;
-    const u = Math.min(vw / (g.W * (two ? 2 : 1)), vh / g.H);
+    const w = g.W * (two ? 2 : 1), e = window.edges();
+    let u = Math.min(vw / w, vh / g.H), x = 0, y = 0;
+    // keep the words clear of a clock down the side or along the top
+    const side = e.l || e.r, l = Math.max(e.l, 12), r = Math.max(e.r, 12);
+    if (side) u = Math.min(u, (vw - l - r) / (w - 2 * g.mx));
+    if (e.t) u = Math.min(u, (vh - e.t) / (g.H - g.top - 4));
+    if (side) {
+      const a = (vw - w * u) / 2 + g.mx * u, b = vw - a;
+      if (b > vw - r) x = vw - r - b; else if (a < l) x = l - a;
+    }
+    if (e.t) y = Math.max(0, e.t - (vh - g.H * u) / 2 - g.top * u);
     spread.style.setProperty('--u', u.toFixed(4) + 'px');
+    spread.style.transform = x || y ? `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)` : '';
   }
 
   function setLayout(t, save) {
@@ -130,7 +141,7 @@
   }
 
   // input
-  window.addEventListener('resize', () => { if (book) fit(); });
+  window.addEventListener('resize', () => { if (book) { fit(); setTimeout(fit, 350); } });
   scrub.addEventListener('input', () => go(+scrub.value));
   $('#btn-layout').addEventListener('click', e => { e.stopPropagation(); setLayout(!two, true); });
   $('#btn-toc').addEventListener('click', e => { e.stopPropagation(); openSheet(); });

@@ -3,7 +3,7 @@
 html{background:#fff}
 body{margin:0;color:var(--ink);background:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-#app{max-width:1040px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 0 calc(96px + env(safe-area-inset-bottom))}
+#app{max-width:1040px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) var(--sr,0px) calc(96px + env(safe-area-inset-bottom)) var(--sl,0px)}
 .view[hidden]{display:none}
 
 .top{display:flex;align-items:flex-end;justify-content:space-between;padding:26px 20px 4px}
@@ -151,3 +151,7 @@ h1{margin:0;font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font
 #mark .bk{font-weight:600;margin-bottom:1px}
 #mark i{font-style:normal;margin-right:7px;font-variant-numeric:tabular-nums}
 #mark b{font-weight:600;text-transform:uppercase}
+
+/* clock down the right-hand side */
+.sideclock .shelf,.sideclock .cards{margin-right:calc(-1*var(--sr))}
+.sideclock .d-card{max-height:calc(100% - 170px)}
