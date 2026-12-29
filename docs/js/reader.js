@@ -149,7 +149,7 @@
     const E = gloss.entries, F = gloss.forms || {};
     if (E[w]) return w;
     if (F[w]) return F[w];
-    const tries = [[/’(s|ll|d|ve)$/, ''], [/s$/, ''], [/es$/, ''], [/ies$/, 'y'], [/ed$/, ''], [/d$/, ''], [/ied$/, 'y'], [/ing$/, ''], [/ing$/, 'e'], [/(.)\1ing$/, '$1'], [/(.)\1ed$/, '$1'],
+    const tries = [[/’(s|ll|d|ve)$/, ''], [/^([^aeiou]*[aeiou][^aeiouwxy])(ed|ing|er|est)$/, '$1e'], [/s$/, ''], [/es$/, ''], [/ies$/, 'y'], [/ed$/, ''], [/d$/, ''], [/ied$/, 'y'], [/ing$/, ''], [/ing$/, 'e'], [/(.)\1ing$/, '$1'], [/(.)\1ed$/, '$1'],
       [/ily$/, 'y'], [/ly$/, ''], [/ly$/, 'le'], [/er$/, ''], [/r$/, ''], [/est$/, ''], [/st$/, '']];
     for (const [re, to] of tries) { if (!re.test(w)) continue; const c = w.replace(re, to); if (E[c]) return c; if (F[c]) return F[c]; }
     if (w.includes('-')) for (const q of w.split('-').reverse()) if (q.length > 2) { const h = headOf(q); if (h) return h; }
