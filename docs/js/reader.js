@@ -35,7 +35,7 @@
       if (typeof it === 'number') { h += `<div style="height:calc(${it}*var(--lh)*var(--u))"></div>`; continue; }
       if (it.h) { h += `<div class="ch">${chLabel(it.h[0]) ? `<b>${esc(chLabel(it.h[0]))}</b>` : ''}${it.h[1] ? `<em${it.h[1].length > 36 ? ' class="long"' : ''}>${esc(it.h[1])}</em>` : ''}</div>`; continue; }
       if (it.o) { h += '<div class="orn">* * * * *</div>'; continue; }
-      const cls = 'ln' + (it.j ? ' j' : '') + (it.v ? ' v' : '') + (it.c ? ' c' : '');
+      const cls = 'ln' + (it.j ? ' j' : '') + (it.v === 1 ? ' v' : '') + (it.c ? ' c' : '');
       const ind = it.i ? ` style="padding-left:calc(${it.v ? it.i : 18}*var(--u))"` : '';
       h += `<div class="${cls}"${ind}>${it.w.split(' ').map(w => `<span>${word(w)}</span>`).join('')}</div>`;
     }
