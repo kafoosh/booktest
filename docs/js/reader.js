@@ -8,6 +8,7 @@
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
   let book, total, cur = 1, two = false, hideTimer = 0;
+  let gloss = null, looked = null;
 
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const word = w => esc(w).replace(/\u0001/g, '<i>').replace(/\u0002/g, '</i>');
@@ -63,7 +64,7 @@
     store.set(`pos.${id}`, cur);
     const left = cur - (cur % 2);
     const shown = two ? [left, left + 1].filter(n => n >= 1 && n <= total) : [cur];
-    store.set('last', JSON.stringify({ id, title: book.title, t: Date.now(), two, pages: shown.map(n => ({ n, k: book.pages[n - 1].k || '' })) }));
+    store.set('last', JSON.stringify({ id, title: book.title, t: Date.now(), two, look: looked, pages: shown.map(n => ({ n, k: book.pages[n - 1].k || '' })) }));
   }
 
   function go(n) {
@@ -135,12 +136,64 @@
     if (t) { sheet.hidden = true; go(+t.dataset.go); e.stopPropagation(); }
   }, true);
 
-  let sx = 0, sy = 0, st = 0, moved = false;
+  // look up: press and hold a word for its dictionary entry
+  const look = $('#look');
+  fetch(base + 'glossary.json').then(r => r.ok ? r.json() : null).then(g => { gloss = g; }).catch(() => {});
+  function headOf(w) {
+    if (!gloss) return null;
+    const E = gloss.entries, F = gloss.forms || {};
+    if (E[w]) return w;
+    if (F[w]) return F[w];
+    const tries = [[/’s$/, ''], [/s$/, ''], [/es$/, ''], [/ies$/, 'y'], [/ed$/, ''], [/d$/, ''], [/ied$/, 'y'], [/ing$/, ''], [/ing$/, 'e'], [/(.)\1ing$/, '$1'], [/(.)\1ed$/, '$1'],
+      [/ily$/, 'y'], [/ly$/, ''], [/ly$/, 'le'], [/er$/, ''], [/r$/, ''], [/est$/, ''], [/st$/, '']];
+    for (const [re, to] of tries) { if (!re.test(w)) continue; const c = w.replace(re, to); if (E[c]) return c; if (F[c]) return F[c]; }
+    return null;
+  }
+  function wordAt(span, x, y) {
+    const clean = t => t.replace(/’s$/, '').replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '').toLowerCase();
+    const parts = span.textContent.split('—');
+    if (parts.length < 2) return clean(parts[0]);
+    let off = 0;
+    try {
+      const c = document.caretRangeFromPoint ? document.caretRangeFromPoint(x, y) : null;
+      if (c) { const r = document.createRange(); r.setStart(span, 0); r.setEnd(c.startContainer, c.startOffset); off = r.toString().length; }
+    } catch (e) {}
+    let i = 0, n = 0;
+    while (i < parts.length - 1 && off > n + parts[i].length) { n += parts[i].length + 1; i++; }
+    return clean(parts[i]) || clean(parts.find(clean) || '');
+  }
+  function lookUp(span, x, y) {
+    const w = wordAt(span, x, y);
+    if (!w) return false;
+    const h = headOf(w), e = h && gloss.entries[h];
+    const fo = span.closest('.page').querySelector('.fo'), pg = +(fo && fo.textContent) || cur;
+    looked = { w, n: pg };
+    remember();
+    document.querySelectorAll('.page span.on').forEach(el => el.classList.remove('on'));
+    span.classList.add('on');
+    look.querySelector('.look-w').textContent = h || w;
+    look.querySelector('.look-d').innerHTML = e ? `<i>${esc(e[0])}</i> ${esc(e[1])}` : '<span class="none">No entry found.</span>';
+    look.hidden = false;
+    return true;
+  }
+  function closeLook() { look.hidden = true; document.querySelectorAll('.page span.on').forEach(el => el.classList.remove('on')); }
+  $('#look-x').addEventListener('click', closeLook);
+  look.querySelector('.sheet-bg').addEventListener('click', closeLook);
+  document.addEventListener('contextmenu', e => { if (e.target.closest('#stage')) e.preventDefault(); });
+
+  let sx = 0, sy = 0, st = 0, moved = false, holdTimer = 0, held = false;
   const stage = $('#stage');
-  stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; st = Date.now(); moved = false; });
-  stage.addEventListener('pointermove', e => { if (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12) moved = true; });
+  stage.addEventListener('pointerdown', e => {
+    sx = e.clientX; sy = e.clientY; st = Date.now(); moved = false; held = false;
+    clearTimeout(holdTimer);
+    const span = e.target.closest('.page .tb span');
+    if (span) holdTimer = setTimeout(() => { if (!moved) held = lookUp(span, sx, sy); }, 480);
+  });
+  stage.addEventListener('pointercancel', () => clearTimeout(holdTimer));
+  stage.addEventListener('pointermove', e => { if (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12) { moved = true; clearTimeout(holdTimer); } });
   stage.addEventListener('pointerup', e => {
-    if (e.target.closest('[data-go]')) return;
+    clearTimeout(holdTimer);
+    if (held || e.target.closest('[data-go]')) return;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) return step(dx < 0 ? 1 : -1);
     if (moved || Date.now() - st > 600) return;
@@ -153,7 +206,7 @@
   window.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { step(1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { step(-1); e.preventDefault(); }
-    else if (e.key === 'Escape') sheet.hidden = true;
+    else if (e.key === 'Escape') { sheet.hidden = true; closeLook(); }
   });
 
   start();

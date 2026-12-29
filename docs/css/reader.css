@@ -95,3 +95,16 @@ body:not(.two) #pl{display:none}
 #toc li span:nth-child(2){flex:1}
 #toc li span:last-child{color:#8e8e93;font-variant-numeric:tabular-nums}
 #toc li.cur span:nth-child(2){font-weight:600}
+
+/* look up */
+#stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.page span.on{background:rgba(0,122,255,.2);border-radius:calc(3*var(--u));box-shadow:0 0 0 calc(2*var(--u)) rgba(0,122,255,.2)}
+#look{position:fixed;inset:0;z-index:9}
+#look[hidden]{display:none}
+#look .sheet-bg{background:rgba(0,0,0,.12)}
+.look-body{padding:2px 18px calc(22px + env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+.look-src{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#8e8e93;margin-bottom:8px}
+.look-w{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.look-d{font-size:17px;line-height:1.45;color:#1c1c1e}
+.look-d i{color:#8e8e93;margin-right:2px}
+.look-d .none{color:#8e8e93}

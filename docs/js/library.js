@@ -37,6 +37,7 @@
       const steps = (pg.k || '').split(',').filter(Boolean).map(x => { const [l, w] = x.split(':'); return `<span>${l ? `<b>${esc(l)}</b> ` : ''}${esc(w)}</span>`; });
       return `<div><i>p. ${pg.n}</i>${steps.join(' · ')}</div>`;
     }).join('');
+    if (last.look && last.look.w) mark.innerHTML += `<div><i>p. ${last.look.n | 0}</i>looked up: ${esc(String(last.look.w))}</div>`;
     mark.innerHTML = `<div class="bk">${esc(last.title || (B[last.id] && B[last.id].title) || '')}</div>` + mark.innerHTML;
     mark.hidden = false;
   }
