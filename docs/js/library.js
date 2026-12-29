@@ -28,23 +28,8 @@
   const lib = first.concat(window.BOOKS.map(b => b.id).filter(id => !first.includes(id)));
   $('#lib-grid').innerHTML = lib.map(id => `<div class="gcell" data-id="${id}">${cover(B[id])}<div class="g-t"><b>${B[id].open ? 'Downloaded' : 'In Cloud'}</b><span>···</span></div></div>`).join('');
 
-  // footer note: the book and page last open in the reader, with that page's long words
-  const mark = $('#mark');
-  function showMark() {
-    let last = null;
-    try { last = JSON.parse(localStorage.getItem('last') || 'null'); } catch (e) {}
-    if (!last || !last.pages || !last.pages.length) { mark.hidden = true; return; }
-    mark.innerHTML = last.pages.map(pg => {
-      const steps = (pg.k || '').split(',').filter(Boolean).map(x => { const [l, w] = x.split(':'); return `<span>${l ? `<b>${esc(l)}</b> ` : ''}${esc(w)}</span>`; });
-      return `<div><i>p. ${pg.n}</i>${steps.join(' · ')}</div>`;
-    }).join('');
-    if (last.look && last.look.w) mark.innerHTML += `<div><i>p. ${last.look.n | 0}</i>looked up: ${esc(String(last.look.w))}</div>`;
-    mark.innerHTML = `<div class="bk">${esc(last.title || (B[last.id] && B[last.id].title) || '')}</div>` + mark.innerHTML;
-    mark.hidden = false;
-  }
-  showMark();
-  window.addEventListener('pageshow', showMark);
-  mark.addEventListener('click', () => { try { localStorage.removeItem('last'); } catch (e) {} mark.hidden = true; });
+  window.showMark($('#mark'));
+  window.onHold($('#v-home h1'), window.otherLook);
 
   // search
   const results = $('#results'), q = $('#q');
