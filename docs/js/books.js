@@ -24,7 +24,7 @@ window.BOOKS = [
   { id: 'jungle', title: 'The Jungle Book', author: 'Rudyard Kipling', year: 1894, genre: 'Adventure', pages: 325, open: true,
     bg: '#e37a2c', fg: '#1d3b2a', blurb: 'A boy raised by wolves learns the Law of the Jungle from a bear and a panther, while a tiger waits for him to grow careless.',
     art: '<g fill="#1d3b2a"><ellipse cx="46" cy="262" rx="20" ry="74" transform="rotate(-24 46 262)"/><ellipse cx="100" cy="270" rx="22" ry="88"/><ellipse cx="154" cy="262" rx="20" ry="74" transform="rotate(24 154 262)"/></g><g fill="#f4b15f"><ellipse cx="72" cy="284" rx="13" ry="52" transform="rotate(-12 72 284)"/><ellipse cx="128" cy="284" rx="13" ry="52" transform="rotate(12 128 284)"/></g>' },
-  { id: 'dracula', title: 'Dracula', author: 'Bram Stoker', year: 1897, genre: 'Gothic', pages: 418,
+  { id: 'dracula', title: 'Dracula', author: 'Bram Stoker', year: 1897, genre: 'Gothic', pages: 937, open: true,
     bg: '#17171b', fg: '#ebe6de', blurb: 'A solicitor’s journal, a ship with a dead man at the wheel, and a count who casts no reflection. Told in letters, diaries and telegrams.',
     art: '<circle cx="100" cy="194" r="62" fill="#b5142c"/><path d="M100 184c8-12 22-14 44-8-8 2-10 8-10 14-8-4-12-2-16 4-4-8-10-10-18-6-8-4-14-2-18 6-4-6-8-8-16-4 0-6-2-12-10-14 22-6 36-4 44 8z" fill="#17171b"/>' },
   { id: 'frank', title: 'Frankenstein', author: 'Mary Shelley', year: 1818, genre: 'Gothic', pages: 473, open: true,
