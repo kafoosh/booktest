@@ -30,7 +30,7 @@ window.BOOKS = [
   { id: 'frank', title: 'Frankenstein', author: 'Mary Shelley', year: 1818, genre: 'Gothic', pages: 473, open: true,
     bg: '#c8d2c2', fg: '#1f2f29', blurb: 'A young student of natural philosophy gives life to something he cannot bring himself to love. The first science-fiction novel.',
     art: '<path d="M118 110 62 204h34l-18 82 66-104h-36z" fill="#1f2f29"/><path d="M112 124 74 196h30l-12 54 40-64h-32z" fill="#e9d348"/>' },
-  { id: 'moby', title: 'Moby-Dick', author: 'Herman Melville', year: 1851, genre: 'Adventure', pages: 654,
+  { id: 'moby', title: 'Moby-Dick', author: 'Herman Melville', year: 1851, genre: 'Adventure', pages: 1355, open: true,
     bg: '#a9d3e4', fg: '#16324c', blurb: 'Call me Ishmael. A whaling voyage becomes one captain’s war against a single white whale.',
     art: '<path d="M100 248c-4-40-2-60-44-86 26-4 40 6 44 26 4-20 18-30 44-26-42 26-40 46-44 86z" fill="#ffffff"/><path d="M0 244q25-12 50 0t50 0 50 0 50 0v56H0z" fill="#16324c"/>' },
   { id: 'time', title: 'The Time Machine', author: 'H. G. Wells', year: 1895, genre: 'Science Fiction', pages: 201, open: true,

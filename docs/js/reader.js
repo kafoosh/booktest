@@ -156,7 +156,7 @@
     return null;
   }
   function wordAt(span, x, y) {
-    const clean = t => t.replace(/([A-Za-z]{2}in)’(?=[^A-Za-z]*$)/, '$1g').replace(/’s$/, '').replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '').toLowerCase();
+    const clean = t => t.replace(/([A-Za-z]{2}in)’(?=[^A-Za-z]*$)/, '$1g').replace(/’s$/, '').replace(/^[^A-Za-zÀ-ɏ]+|[^A-Za-zÀ-ɏ]+$/g, '').toLowerCase();
     const parts = span.textContent.split('—');
     if (parts.length < 2) return clean(parts[0]);
     let off = 0;
