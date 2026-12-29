@@ -62,6 +62,7 @@
   // tabs
   const views = document.querySelectorAll('.view'), tabs = document.querySelectorAll('#tabs button'), page = $('#v-page');
   let tab = 'home', leftAt = 0;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const paint = id => views.forEach(v => { v.hidden = v.id !== id; });
   tabs.forEach(btn => btn.addEventListener('click', () => {
     tab = btn.dataset.v;
