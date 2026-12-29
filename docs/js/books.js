@@ -1,6 +1,6 @@
 // Catalogue. Cover art is drawn on a 200 x 300 canvas; text is laid over it in HTML.
 window.BOOKS = [
-  { id: 'alice', title: 'Alice’s Adventures in Wonderland', author: 'Lewis Carroll', year: 1865, genre: 'Classics', pages: 177, open: true,
+  { id: 'alice', title: 'Alice’s Adventures in Wonderland', author: 'Lewis Carroll', year: 1865, genre: 'Classics', pages: 183, open: true,
     bg: '#0f5c63', fg: '#f6f0e0', blurb: 'A bored girl follows a waistcoated rabbit down a hole and finds a world where logic runs backwards, tea never ends and a pack of cards holds court. The original text, with Sir John Tenniel’s engravings.',
     art: '<ellipse cx="84" cy="118" rx="9" ry="30" fill="#e9b949" transform="rotate(-11 84 118)"/><ellipse cx="116" cy="118" rx="9" ry="30" fill="#e9b949" transform="rotate(11 116 118)"/><circle cx="100" cy="178" r="44" fill="#f6f0e0"/><path d="M80 204 58 286h84l-22-82z" fill="#f6f0e0"/><circle cx="100" cy="178" r="15" fill="#0f5c63"/><path d="M92 186 84 250h32l-8-64z" fill="#0f5c63"/>' },
   { id: 'treasure', title: 'Treasure Island', author: 'Robert Louis Stevenson', year: 1883, genre: 'Adventure', pages: 292,

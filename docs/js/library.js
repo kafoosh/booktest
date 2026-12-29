@@ -27,6 +27,22 @@
   const lib = ['alice', 'treasure', 'oz', 'pan', 'holmes', 'moby'];
   $('#lib-grid').innerHTML = lib.map(id => `<div class="gcell" data-id="${id}">${cover(B[id])}<div class="g-t"><b>${B[id].open ? 'Downloaded' : 'In Cloud'}</b><span>···</span></div></div>`).join('');
 
+  // bookmark line: the page last open in the reader, with that page's long words
+  const mark = $('#mark');
+  function showMark() {
+    let last = null;
+    try { last = JSON.parse(localStorage.getItem('last.alice') || 'null'); } catch (e) {}
+    if (!last || !last.pages || !last.pages.length) { mark.hidden = true; return; }
+    mark.innerHTML = last.pages.map(pg => {
+      const steps = (pg.k || '').split(',').filter(Boolean).map(x => { const [l, w] = x.split(':'); return (l ? `<b>${esc(l)}</b> ` : '') + esc(w); });
+      return `<div><i>${pg.n}</i>${steps.join(' · ')}</div>`;
+    }).join('');
+    mark.hidden = false;
+  }
+  showMark();
+  window.addEventListener('pageshow', showMark);
+  mark.addEventListener('click', () => { try { localStorage.removeItem('last.alice'); } catch (e) {} mark.hidden = true; });
+
   // search
   const results = $('#results'), q = $('#q');
   const trending = ['Lewis Carroll', 'Adventure', 'Gothic', 'Jane Austen', 'Science Fiction'];

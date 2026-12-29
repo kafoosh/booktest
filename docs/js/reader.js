@@ -7,7 +7,7 @@
   const pl = $('#pl'), pr = $('#pr'), spread = $('#spread'), scrub = $('#scrub'), pos = $('#pos');
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
-  let book, total, cur = 1, two = false;
+  let book, total, cur = 1, two = false, hideTimer = 0;
 
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const word = w => esc(w).replace(/\u0001/g, '<i>').replace(/\u0002/g, '</i>');
@@ -25,7 +25,7 @@
     let h = '';
     const pic = p.pic ? `<div class="pic ${p.pic.pos}"><img src="${base}${p.pic.src}" alt="" draggable="false"></div>` : '';
     if (p.pic && p.pic.pos === 'top') h += pic;
-    for (const it of p.items) {
+    for (const it of (two && p.items2) || p.items) {
       if (typeof it === 'number') { h += `<div style="height:calc(${it}*var(--lh)*var(--u))"></div>`; continue; }
       if (it.h) { h += `<div class="ch"><b>Chapter ${it.h[0]}</b><em>${esc(it.h[1])}</em></div>`; continue; }
       if (it.o) { h += '<div class="orn">* * * * *</div>'; continue; }
@@ -34,9 +34,7 @@
       h += `<div class="${cls}"${ind}>${it.w.split(' ').map(w => `<span>${word(w)}</span>`).join('')}</div>`;
     }
     if (p.pic && p.pic.pos === 'bottom') h += pic;
-    const startsChapter = p.items[0] && p.items[0].h;
-    const head = startsChapter ? '' : (n % 2 === 0 ? book.title : p.head);
-    return `<div class="rh">${esc(head || '')}</div><div class="tb">${h}</div><div class="fo">${n}</div>`;
+    return `<div class="tb">${h}</div><div class="fo">${n}</div>`;
   }
 
   function fill(el, n) {
@@ -57,17 +55,25 @@
       pos.textContent = `Page ${cur} of ${total}`;
     }
     scrub.value = cur;
+    remember();
+  }
+
+  // where the reader is, kept for the library page
+  function remember() {
     store.set(`pos.${id}`, cur);
+    const left = cur - (cur % 2);
+    const shown = two ? [left, left + 1].filter(n => n >= 1 && n <= total) : [cur];
+    store.set(`last.${id}`, JSON.stringify({ t: Date.now(), two, pages: shown.map(n => ({ n, k: book.pages[n - 1].k || '' })) }));
   }
 
   function go(n) {
     n = Math.max(1, Math.min(total, n | 0));
-    if (two && n - (n % 2) === cur - (cur % 2) && n !== cur) { cur = n; store.set(`pos.${id}`, cur); return; }
+    if (two && n - (n % 2) === cur - (cur % 2) && n !== cur) { cur = n; remember(); return; }
     if (n === cur) return;
     cur = n; render();
   }
   const step = d => {
-    document.body.classList.add('hide');
+    clearTimeout(hideTimer); document.body.classList.add('hide');
     if (!two) return go(cur + d);
     const left = cur - (cur % 2) + d * 2;
     if (left > total || left < 0) return;
@@ -77,8 +83,7 @@
   function fit() {
     const g = book.geom;
     const vw = window.innerWidth, vh = window.innerHeight;
-    const pad = two ? 28 : 0, padV = two ? 132 : 0;
-    const u = Math.min((vw - pad) / (g.W * (two ? 2 : 1)), (vh - padV) / g.H);
+    const u = Math.min(vw / (g.W * (two ? 2 : 1)), vh / g.H);
     spread.style.setProperty('--u', u.toFixed(4) + 'px');
   }
 
@@ -103,7 +108,7 @@
     book = await (await fetch(base + 'book.json')).json();
     total = book.pages.length;
     const g = book.geom, st = document.documentElement.style;
-    st.setProperty('--mx', g.mx); st.setProperty('--top', g.top); st.setProperty('--lh', g.lh); st.setProperty('--n', g.N);
+    st.setProperty('--W', g.W); st.setProperty('--H', g.H); st.setProperty('--mx', g.mx); st.setProperty('--top', g.top); st.setProperty('--lh', g.lh); st.setProperty('--n', g.N);
     st.setProperty('--fs', g.fs); st.setProperty('--vs', g.verse); st.setProperty('--pic', g.pic); st.setProperty('--sp', g.sp + 'em');
     document.title = book.title; $('#ttl').textContent = book.title;
     scrub.max = total;
@@ -111,8 +116,9 @@
     const saved = store.get('layout');
     const auto = window.innerWidth >= 700 && window.innerWidth > window.innerHeight * 1.12;
     initTOC();
-    if (document.fonts && document.fonts.load) { try { await Promise.all([document.fonts.load('15px Literata'), document.fonts.load('italic 15px Literata')]); } catch (e) {} }
+    if (document.fonts && document.fonts.load) { try { await Promise.all([document.fonts.load('16px Literata'), document.fonts.load('italic 16px Literata')]); } catch (e) {} }
     setLayout(saved ? saved === '2' : auto, false);
+    hideTimer = setTimeout(() => document.body.classList.add('hide'), 2600);
     // warm the picture cache so page turns never flash
     book.pages.forEach(p => { if (p.pic) { const im = new Image(); im.src = base + p.pic.src; } });
   }
@@ -138,8 +144,11 @@
     const dx = e.clientX - sx, dy = e.clientY - sy;
     if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) return step(dx < 0 ? 1 : -1);
     if (moved || Date.now() - st > 600) return;
+    // a tap on the page brings the controls up (or puts them away); only the outer edges turn the page
+    clearTimeout(hideTimer);
     const x = e.clientX / window.innerWidth;
-    if (x < 0.3) step(-1); else if (x > 0.7) step(1); else document.body.classList.toggle('hide');
+    if (!document.body.classList.contains('hide')) document.body.classList.add('hide');
+    else if (x < 0.13) step(-1); else if (x > 0.87) step(1); else document.body.classList.remove('hide');
   });
   window.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { step(1); e.preventDefault(); }
