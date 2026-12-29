@@ -55,7 +55,13 @@ window.SHELVES = [
   { key: 'adventure', title: 'Adventure Awaits', sub: 'Maps, storms and narrow escapes.', ids: ['jungle', 'wild', 'leagues', 'treasure', 'moby', 'time'] },
 ];
 window.EXPLORE = [
-  { title: 'Fiction & Literature', ids: ['gatsby', 'cities', 'pride'], tint: '#f4f1ea' },
-  { title: 'Fantasy & Wonder', ids: ['alice', 'pan', 'oz'], tint: '#e9f1ee' },
-  { title: 'Gothic & Mystery', ids: ['dracula', 'frank', 'holmes'], tint: '#efeaf0' },
+  { title: 'Fiction & Literature', ids: ['gatsby', 'cities', 'pride'], tint: '#f4f1ea', sub: 'Great novels, from drawing rooms to the high seas.',
+    lead: 'pride', leadLine: 'A sharp tongue, a proud stranger and a second chance.', top: ['pride', 'gatsby', 'cities', 'garden', 'moby', 'wild'],
+    more: { title: 'Growing Up', sub: 'Stories that begin in childhood.', ids: ['garden', 'treasure', 'jungle', 'alice'] } },
+  { title: 'Fantasy & Wonder', ids: ['alice', 'pan', 'oz'], tint: '#e9f1ee', sub: 'Rabbit holes, yellow bricks and the second star to the right.',
+    lead: 'oz', leadLine: 'Follow the yellow brick road.', top: ['alice', 'oz', 'pan', 'jungle', 'time', 'leagues'],
+    more: { title: 'Impossible Journeys', sub: 'To the sea floor and the far future.', ids: ['leagues', 'time', 'treasure', 'oz'] } },
+  { title: 'Gothic & Mystery', ids: ['dracula', 'frank', 'holmes'], tint: '#efeaf0', sub: 'Dark castles, strange cases and things best left alone.',
+    lead: 'dracula', leadLine: 'Enter freely, and of your own will.', top: ['dracula', 'holmes', 'frank', 'time', 'cities', 'moby'],
+    more: { title: 'Into the Dark', sub: 'For a stormy night.', ids: ['frank', 'moby', 'time', 'cities'] } },
 ];
