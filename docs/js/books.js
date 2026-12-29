@@ -36,7 +36,7 @@ window.BOOKS = [
   { id: 'time', title: 'The Time Machine', author: 'H. G. Wells', year: 1895, genre: 'Science Fiction', pages: 201, open: true,
     bg: '#e1aa39', fg: '#2a2017', blurb: 'A Victorian inventor rides his machine to the year 802,701 and finds that the future has split humanity in two.',
     art: '<g fill="none" stroke="#2a2017" stroke-width="5"><circle cx="100" cy="200" r="64"/><circle cx="100" cy="200" r="42" opacity=".5"/><circle cx="100" cy="200" r="20" opacity=".28"/></g><path d="M100 200v-52M100 200l34 20" stroke="#2a2017" stroke-width="6" stroke-linecap="round"/>' },
-  { id: 'holmes', title: 'The Adventures of Sherlock Holmes', author: 'Arthur Conan Doyle', year: 1892, genre: 'Mystery', pages: 307,
+  { id: 'holmes', title: 'The Adventures of Sherlock Holmes', author: 'Arthur Conan Doyle', year: 1892, genre: 'Mystery', pages: 656, open: true,
     bg: '#5a4535', fg: '#f2e5c9', blurb: 'Twelve cases from Baker Street: a red-headed league, a speckled band and a blue carbuncle, all solved from an armchair.',
     art: '<circle cx="88" cy="190" r="44" fill="none" stroke="#f2e5c9" stroke-width="10"/><path d="m122 224 44 48" stroke="#f2e5c9" stroke-width="14" stroke-linecap="round"/><circle cx="88" cy="190" r="34" fill="#f2e5c9" opacity=".14"/>' },
   { id: 'garden', title: 'The Secret Garden', author: 'Frances Hodgson Burnett', year: 1911, genre: 'Classics', pages: 501, open: true,
