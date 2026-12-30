@@ -10,8 +10,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);color:var
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 
 /* chrome */
-.chrome{position:fixed;left:0;right:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);
-  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);transition:opacity .22s,transform .22s}
+.chrome{position:fixed;left:0;right:0;z-index:5;background:var(--paper);transition:opacity .22s,transform .22s}
 #bar{top:0;height:calc(48px + env(safe-area-inset-top));padding:env(safe-area-inset-top) calc(6px + var(--sr,0px)) 0 calc(6px + var(--sl,0px));display:flex;align-items:center;gap:4px}
 #ttl{flex:1;text-align:center;font-size:14px;font-weight:600;color:#55514a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tools{display:flex}
@@ -23,8 +22,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #back:active{background:rgba(0,0,0,.07)}
 .tools{min-width:84px;justify-content:flex-end}
 body.two .ic-one,body:not(.two) .ic-two{display:none}
-#foot{bottom:0;padding:8px 22px calc(10px + env(safe-area-inset-bottom));text-align:center}
-#pos{font-size:12px;color:var(--dim);margin-top:2px;font-variant-numeric:tabular-nums}
+#foot{bottom:0;padding:8px calc(22px + var(--sr,0px)) calc(8px + env(safe-area-inset-bottom)*.7) calc(22px + var(--sl,0px));text-align:center}
+/* a tall clock strip along the top: keep all the controls together at the bottom */
+.low #bar{top:auto;bottom:0;height:calc(44px + env(safe-area-inset-bottom)*.7);padding-top:0;padding-bottom:calc(env(safe-area-inset-bottom)*.7)}
+.low #foot{bottom:calc(44px + env(safe-area-inset-bottom)*.7);padding-bottom:2px}
+#pos{font-size:12px;line-height:16px;min-height:16px;color:var(--dim);margin-top:2px;font-variant-numeric:tabular-nums}
 #scrub{width:min(100%,560px);-webkit-appearance:none;appearance:none;height:22px;background:transparent;margin:0}
 #scrub::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:#cfcbc2}
 #scrub::-moz-range-track{height:3px;border-radius:2px;background:#cfcbc2}
@@ -32,11 +34,12 @@ body.two .ic-one,body:not(.two) .ic-two{display:none}
 #scrub::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 4px rgba(0,0,0,.28)}
 body.hide .chrome{opacity:0;pointer-events:none}
 body.hide #bar{transform:translateY(-8px)}
-body.hide #foot{transform:translateY(8px)}
+body.hide #foot,.low body.hide #bar{transform:translateY(8px)}
 
 /* stage */
-#stage{position:fixed;inset:0;display:grid;place-items:center}
-#spread{display:flex;position:relative}
+#stage{position:fixed;inset:0;overflow:hidden}
+#spread{display:flex;position:absolute;left:0;top:0;transform-origin:0 0}
+#spread.ease{transition:transform .22s}
 .page{position:relative;width:calc(var(--W)*var(--u));height:calc(var(--H)*var(--u));background:var(--paper);overflow:hidden;flex:none}
 body.two #pl::after{content:"";position:absolute;top:calc(22*var(--u));bottom:calc(22*var(--u));right:0;width:1px;background:rgba(60,48,30,.13);pointer-events:none}
 body:not(.two) #pl{display:none}
